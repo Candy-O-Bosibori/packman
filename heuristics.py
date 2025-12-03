@@ -11,16 +11,14 @@ def eight_puzzle_heuristic(state, search_space):
     
 
 def food_heuristic(state, search_space):
-    position, food_positions = state  # food_positions is a frozenset
-    
-    # If no more food, heuristic is 0
+    position, food_positions = state  
     if not food_positions:
         return 0
     
     px, py = position
     max_dist = 0
     
-    # food_positions is already an iterable of (r, c)
+    
     for fx, fy in food_positions:
         dist = abs(px - fx) + abs(py - fy)
         if dist > max_dist:
